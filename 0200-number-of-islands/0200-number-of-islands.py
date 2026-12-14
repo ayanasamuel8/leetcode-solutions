@@ -11,21 +11,16 @@ class Solution:
             return 0 <= x < n and 0<= y < m
 
         def mark_visited(x, y):
-            queue = deque()
-            queue.append([x,y])
+            visited[x][y] = True
 
-            while queue:
-                x, y = queue.popleft()
-                for dx, dy in drxn:
-                    newx, newy = x + dx, y + dy
-                    if in_bound(newx, newy) and grid[newx][newy] == '1' and not visited[newx][newy]:
-                        visited[newx][newy] = True
-                        queue.append([newx, newy])
+            for dx, dy in drxn:
+                newx, newy = x + dx, y + dy
+                if in_bound(newx, newy) and grid[newx][newy] == '1' and not visited[newx][newy]:
+                    mark_visited(newx, newy)
 
         for i in range(n):
             for j in range(m):
                 if not visited[i][j] and grid[i][j] == '1':
                     ans += 1
-                    visited[i][j] = True
                     mark_visited(i, j)
         return ans
