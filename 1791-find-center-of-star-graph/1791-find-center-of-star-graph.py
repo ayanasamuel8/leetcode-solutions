@@ -1,11 +1,13 @@
 class Solution:
     def findCenter(self, edges: List[List[int]]) -> int:
-        n = len(edges)
-        indegree = defaultdict(int)
-        for u, v in edges:
-            indegree[v] += 1
-            indegree[u] += 1
-        for u in range(1, n + 2):
-            if indegree[u] == n:
-                return u
+        degree = {}
+
+        for edge in edges:
+            degree[edge[0]] = degree.get(edge[0], 0) + 1
+            degree[edge[1]] = degree.get(edge[1], 0) + 1
+
+        for node, count in degree.items():
+            if count == len(edges):
+                return node
+
         return -1
